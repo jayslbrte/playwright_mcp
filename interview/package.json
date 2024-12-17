@@ -1,11 +1,13 @@
 {
   "name": "interview",
   "version": "1.0.0",
-  "description": "this is going to be used for a technical interview",
+  "description": "this is used to perform technical interviews",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "scripts": {},
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2"
+  }
 }
