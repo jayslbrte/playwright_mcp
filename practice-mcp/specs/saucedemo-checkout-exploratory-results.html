@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SCRUM-101 · SauceDemo Checkout QA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #627089;
+      --line: #e1e7ef;
+      --paper: #fff;
+      --canvas: #f3f6fa;
+      --navy: #142a4a;
+      --blue: #2865c7;
+      --green: #18764b;
+      --green-bg: #e9f7ef;
+      --red: #b42335;
+      --red-bg: #fff0f1;
+      --amber: #92610a;
+      --amber-bg: #fff7e3;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+
+    .hero {
+      padding: 48px max(24px, calc((100vw - 1120px) / 2));
+      color: #fff;
+      background: linear-gradient(120deg, #10213b, #204877);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #b9d1f6;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 16px 0 0;
+      color: #d7e4f6;
+    }
+
+    .hero a { color: #c9ddff; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 28px auto 64px;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 18px 22px;
+      border: 1px solid #f1c8cc;
+      border-radius: 14px;
+      background: var(--red-bg);
+    }
+
+    .status-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--red);
+      font-weight: 800;
+    }
+
+    .status-banner h2 {
+      margin: 0 0 2px;
+      color: var(--red);
+      font-size: 1rem;
+    }
+
+    .status-banner p { margin: 0; color: #5f3038; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .metric, .card, .section-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 5px 16px rgb(22 42 74 / 4%);
+    }
+
+    .metric { padding: 18px 20px; }
+    .metric span { display: block; color: var(--muted); font-size: .82rem; }
+    .metric strong { display: block; margin-top: 5px; font-size: 1.65rem; line-height: 1.2; }
+    .metric .fail { color: var(--red); }
+    .metric .pass { color: var(--green); }
+
+    .section-card {
+      margin: 18px 0;
+      padding: clamp(20px, 3vw, 30px);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.02rem;
+    }
+
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .details div {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #f5f8fc;
+    }
+
+    .details dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .details dd { margin: 4px 0 0; font-weight: 650; }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      background: #f7f9fc;
+      font-size: .76rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    td:first-child { width: 28%; font-weight: 650; }
+    td:nth-child(2) { width: 100px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.pass { color: var(--green); background: var(--green-bg); }
+    .badge.fail { color: var(--red); background: #ffe0e3; }
+    .badge.partial { color: var(--amber); background: var(--amber-bg); }
+
+    .defects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .defect {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .defect h3 { margin: 0 0 8px; }
+    .defect p { margin: 5px 0; font-size: .93rem; }
+    .severity { color: var(--red); font-weight: 750; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    figure {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    figure a { display: block; }
+
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      background: #eef2f7;
+    }
+
+    figcaption { padding: 10px 12px; font-size: .86rem; font-weight: 650; }
+    .note {
+      padding: 15px 17px;
+      border-radius: 10px;
+      color: #5a4a22;
+      background: var(--amber-bg);
+    }
+
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details > div { padding: 0 16px 16px; }
+    .footer { margin-top: 24px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 34px 22px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .details { grid-template-columns: 1fr; }
+      .defects { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      table { min-width: 720px; }
+    }
+
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 24px); margin-top: 16px; }
+      .metrics { gap: 8px; }
+      .metric { padding: 14px; }
+      .metric strong { font-size: 1.35rem; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Quality assurance · SCRUM-101</p>
+    <h1>SauceDemo checkout<br>exploratory testing</h1>
+    <p>End-to-end review of cart, checkout validation, order overview, confirmation, navigation, and mobile layout.</p>
+    <p><a href="https://www.saucedemo.com">Open SauceDemo</a> · Latest revalidation: 16 December 2026</p>
+  </header>
+
+  <main class="wrap">
+    <section class="status-banner" aria-labelledby="overall-status">
+      <div class="status-mark" aria-hidden="true">!</div>
+      <div>
+        <h2 id="overall-status">Overall status: FAIL</h2>
+        <p>Four acceptance/business-rule gaps remain. The happy path works; failures are reproducible application behavior, not test-selector or timing issues.</p>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Execution summary">
+      <div class="metric"><span>Planned scenarios</span><strong>10</strong></div>
+      <div class="metric"><span>Manual · latest</span><strong><span class="pass">6 passed</span> / <span class="fail">4 failed</span></strong></div>
+      <div class="metric"><span>Automated · latest</span><strong><span class="pass">6 passed</span> / <span class="fail">4 failed</span></strong></div>
+      <div class="metric"><span>Combined executions</span><strong>12 / 20 passed</strong></div>
+    </section>
+
+    <section class="section-card" aria-labelledby="execution">
+      <h2 id="execution">Execution details</h2>
+      <dl class="details">
+        <div><dt>Application</dt><dd><a href="https://www.saucedemo.com">saucedemo.com</a></dd></div>
+        <div><dt>Browser</dt><dd>Chromium via Playwright MCP</dd></div>
+        <div><dt>Mobile viewport</dt><dd>390 × 844 CSS pixels</dd></div>
+        <div><dt>Test account</dt><dd><code>standard_user</code> (story demo credentials)</dd></div>
+        <div><dt>Scope</dt><dd>Checkout criteria, business rules, navigation, validation, confirmation</dd></div>
+        <div><dt>Latest revalidation</dt><dd>2026-12-16</dd></div>
+      </dl>
+      <p class="muted">The cart was cleared before fresh data was entered during revalidation.</p>
+    </section>
+
+    <section class="section-card" aria-labelledby="latest-results">
+      <h2 id="latest-results">Latest manual results · 16 December 2026</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Scenario</th><th>Result</th><th>Observation</th></tr></thead>
+          <tbody>
+            <tr><td>Cart review and navigation</td><td><span class="badge pass">PASS</span></td><td>Both items, descriptions, quantities, and prices were correct. Continue Shopping and Checkout worked.</td></tr>
+            <tr><td>Cart total</td><td><span class="badge fail">FAIL</span></td><td>The cart did not display the expected $39.98 combined total.</td></tr>
+            <tr><td>Required checkout fields</td><td><span class="badge pass">PASS</span></td><td>Empty, first-name-only, and missing-postal-code submissions produced the expected field-specific errors.</td></tr>
+            <tr><td>Invalid special-character data</td><td><span class="badge fail">FAIL</span></td><td><code>!@#$</code>, <code>&lt;&gt;?/</code>, and <code>!@#</code> were accepted; flow advanced to Checkout: Overview.</td></tr>
+            <tr><td>Order overview and Cancel</td><td><span class="badge fail">FAIL</span></td><td>Order details and totals were correct ($39.98 subtotal, $3.20 tax, $43.18 total), but Cancel returned to Products instead of cart.</td></tr>
+            <tr><td>Empty-cart guard</td><td><span class="badge fail">FAIL</span></td><td>Checkout was enabled and opened checkout information with an empty cart.</td></tr>
+            <tr><td>Order completion</td><td><span class="badge pass">PASS</span></td><td>Confirmation and Back Home appeared; cart was empty on confirmation and after returning to Products.</td></tr>
+            <tr><td>Browser Back</td><td><span class="badge pass">PASS</span></td><td>Back from checkout information returned to the cart with the item retained.</td></tr>
+            <tr><td>Authentication guard</td><td><span class="badge pass">PASS</span></td><td>Direct checkout navigation without a session returned to the login page.</td></tr>
+            <tr><td>Mobile checkout</td><td><span class="badge pass">PASS</span></td><td>All fields and buttons were visible at 390 × 844. Document width was 390px (no horizontal overflow).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="gaps">
+      <h2 id="gaps">Defects and acceptance gaps</h2>
+      <div class="defects">
+        <article class="defect">
+          <h3>AC1 · Cart total missing</h3>
+          <p><span class="severity">Severity: Medium</span></p>
+          <p><strong>Reproduce:</strong> Add the Backpack and Bike Light, then open the cart.</p>
+          <p><strong>Expected:</strong> Combined total of $39.98. <strong>Actual:</strong> Only line item prices are shown.</p>
+        </article>
+        <article class="defect">
+          <h3>AC5 · Invalid values accepted</h3>
+          <p><span class="severity">Severity: Medium</span></p>
+          <p><strong>Reproduce:</strong> Enter special-character-only values in all checkout fields and Continue.</p>
+          <p><strong>Expected:</strong> Validation error and remain on information page. <strong>Actual:</strong> Advances to overview.</p>
+        </article>
+        <article class="defect">
+          <h3>Business rule 3 · Empty cart allowed</h3>
+          <p><span class="severity">Severity: Medium</span></p>
+          <p><strong>Reproduce:</strong> Open an empty cart and select Checkout.</p>
+          <p><strong>Expected:</strong> Checkout blocked. <strong>Actual:</strong> Checkout is enabled and opens the form.</p>
+        </article>
+        <article class="defect">
+          <h3>Business rule 5 · Cancel destination differs</h3>
+          <p><span class="severity">Severity: Low</span></p>
+          <p><strong>Reproduce:</strong> Continue to the overview and select Cancel.</p>
+          <p><strong>Expected:</strong> Return to cart with items. <strong>Actual:</strong> Returns to Products; items remain in cart.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="coverage">
+      <h2 id="coverage">Coverage and automation</h2>
+      <ul>
+        <li><strong>AC1:</strong> Cart details/navigation pass; required cart total is missing.</li>
+        <li><strong>AC2:</strong> All required-field validation messages pass.</li>
+        <li><strong>AC3:</strong> Overview, payment/shipping details, and amounts pass; Cancel destination fails.</li>
+        <li><strong>AC4:</strong> Confirmation, Back Home, and cart clearing pass.</li>
+        <li><strong>AC5:</strong> Special-character inputs are accepted, contrary to the acceptance criterion.</li>
+        <li><strong>Business rules:</strong> Login requirement passes; empty-cart guard and overview Cancel destination fail.</li>
+        <li><strong>Navigation/mobile:</strong> Browser Back and 390 × 844 layout pass. Automated runs were Chromium-only.</li>
+      </ul>
+      <p>The existing Chromium suite contains 10 tests. On the latest run and rerun, it reported <strong>6 passed, 4 failed</strong> with the same four product gaps.</p>
+      <p>The custom planner, generator, and healer agents could not start because the runtime returned <code>400 The requested model is not supported</code>. Existing plan/tests were reviewed and run directly; failing acceptance checks were not weakened. No application code was changed.</p>
+      <p><a href="../test-results/SCRUM-101-checkout-test-report.md">Open the full test execution report</a> · <a href="saucedemo-checkout-test-plan.md">Open the test plan</a> · <a href="saucedemo-checkout-exploratory-results.md">Open the Markdown source</a></p>
+    </section>
+
+    <section class="section-card" aria-labelledby="evidence">
+      <h2 id="evidence">Screenshot evidence</h2>
+      <p class="muted">Select an image to open its full-size screenshot.</p>
+      <div class="gallery">
+        <figure><a href="SCRUM-101-2026-12-16-cart-review.png"><img src="SCRUM-101-2026-12-16-cart-review.png" alt="SauceDemo cart with Backpack and Bike Light; no combined total shown" loading="lazy"></a><figcaption>Cart review · missing total</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-empty-cart.png"><img src="SCRUM-101-2026-12-16-empty-cart.png" alt="Empty SauceDemo cart with Checkout action visible" loading="lazy"></a><figcaption>Empty cart · Checkout available</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-checkout-information.png"><img src="SCRUM-101-2026-12-16-checkout-information.png" alt="SauceDemo checkout information form" loading="lazy"></a><figcaption>Checkout information form</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-required-field-error.png"><img src="SCRUM-101-2026-12-16-required-field-error.png" alt="Checkout form showing required First Name error" loading="lazy"></a><figcaption>Required-field validation</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-invalid-data-accepted.png"><img src="SCRUM-101-2026-12-16-invalid-data-accepted.png" alt="Order overview reached after special characters were submitted" loading="lazy"></a><figcaption>Invalid values accepted</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-order-overview.png"><img src="SCRUM-101-2026-12-16-order-overview.png" alt="SauceDemo order overview with item subtotal, tax, and total" loading="lazy"></a><figcaption>Order overview and totals</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-order-confirmation.png"><img src="SCRUM-101-2026-12-16-order-confirmation.png" alt="SauceDemo order confirmation" loading="lazy"></a><figcaption>Order confirmation</figcaption></figure>
+        <figure><a href="SCRUM-101-2026-12-16-mobile-checkout.png"><img src="SCRUM-101-2026-12-16-mobile-checkout.png" alt="Checkout information page at mobile viewport" loading="lazy"></a><figcaption>Mobile checkout · 390 × 844</figcaption></figure>
+        <figure><a href="saucedemo-checkout-cart-review.png"><img src="saucedemo-checkout-cart-review.png" alt="Earlier SauceDemo cart review screenshot" loading="lazy"></a><figcaption>Earlier cart review evidence</figcaption></figure>
+        <figure><a href="saucedemo-checkout-required-field-error.png"><img src="saucedemo-checkout-required-field-error.png" alt="Earlier required-field error screenshot" loading="lazy"></a><figcaption>Earlier required-field evidence</figcaption></figure>
+        <figure><a href="saucedemo-checkout-overview.png"><img src="saucedemo-checkout-overview.png" alt="Earlier SauceDemo order overview screenshot" loading="lazy"></a><figcaption>Earlier order overview evidence</figcaption></figure>
+        <figure><a href="saucedemo-order-confirmation.png"><img src="saucedemo-order-confirmation.png" alt="Earlier SauceDemo order confirmation screenshot" loading="lazy"></a><figcaption>Earlier confirmation evidence</figcaption></figure>
+        <figure><a href="saucedemo-checkout-mobile.png"><img src="saucedemo-checkout-mobile.png" alt="Earlier mobile checkout screenshot" loading="lazy"></a><figcaption>Earlier mobile evidence</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="prior">
+      <h2 id="prior">Earlier execution · 15 December 2026</h2>
+      <p>The earlier manual run recorded required fields, overview calculations, order completion, browser Back, and authentication as passing. Cancel from checkout information returned to the cart. It also found the missing cart total, accepted special characters, empty-cart checkout, and overview Cancel behavior described above. Mobile was marked partial at that time; the latest run confirmed no horizontal overflow.</p>
+      <details>
+        <summary>Earlier automation and healing notes</summary>
+        <div>
+          <p>Initial Chromium run: <strong>5 passed, 5 failed</strong>. A cart-review selector ambiguity was fixed by scoping the item locator to its <code>.cart_item</code> row. Final earlier run: <strong>6 passed, 4 failed</strong>.</p>
+          <p>The four remaining failures matched documented application behavior and were retained as acceptance checks. No application code was changed.</p>
+        </div>
+      </details>
+    </section>
+
+    <aside class="note" aria-label="Non-blocking browser diagnostics">
+      <strong>Non-blocking diagnostics:</strong> Browser logs included a Permissions Policy <code>unload</code> warning and 401 responses from SauceDemo's Backtrace telemetry. Direct access to the protected checkout route logged a 404 while the browser returned to the login page. These did not block the tested flows.
+    </aside>
+
+    <p class="footer">Prepared from the exploratory results and screenshots · SCRUM-101 · 16 December 2026</p>
+  </main>
+</body>
+</html>

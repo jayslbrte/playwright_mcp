@@ -1,0 +1,13 @@
+{
+  "name": "interview",
+  "version": "1.0.0",
+  "description": "this is used to perform technical interviews",
+  "main": "index.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2"
+  }
+}
