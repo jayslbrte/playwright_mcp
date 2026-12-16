@@ -50,3 +50,22 @@ These are application behavior gaps, not test-selector or timing failures. Autom
 - [Order overview and totals](./saucedemo-checkout-overview.png)
 - [Order confirmation and empty cart](./saucedemo-order-confirmation.png)
 - [Checkout form at mobile viewport](./saucedemo-checkout-mobile.png)
+
+## Revalidation — 2026-12-16
+
+The checkout workflow was manually re-executed with Playwright MCP on Chromium. A previously populated cart was cleared before establishing fresh test data.
+
+| Scenario | Result | Current observation |
+| --- | --- | --- |
+| Cart review and navigation | **Pass** | Both items, descriptions, quantities, and prices were correct; Continue Shopping and Checkout worked. |
+| Cart total | **Fail** | The cart did not display the expected $39.98 combined total. |
+| Required checkout fields | **Pass** | Empty, first-name-only, and missing-postal-code submissions produced the expected First Name, Last Name, and Postal Code errors. |
+| Invalid special-character data | **Fail** | `!@#$`, `<>?/`, and `!@#` were accepted and navigated to Checkout: Overview. |
+| Order overview and Cancel | **Fail** | Products, payment, shipping, subtotal ($39.98), tax ($3.20), and total ($43.18) were correct. Cancel navigated to Products instead of the cart. |
+| Empty-cart guard | **Fail** | Checkout was enabled and opened the information form with an empty cart. |
+| Order completion | **Pass** | Confirmation and Back Home appeared; the cart was empty on confirmation and after returning to Products. |
+| Browser Back | **Pass** | Back from checkout information returned to the cart with the item retained. |
+| Authentication guard | **Pass** | Direct navigation to checkout without a session returned to the login page. |
+| Mobile checkout | **Pass** | The three fields and both actions were visible at 390 × 844; document width was 390px, so there was no horizontal overflow. |
+
+Fresh screenshots for this revalidation are linked from the [test execution report](../test-results/SCRUM-101-checkout-test-report.md). Browser console also logged a Permissions Policy `unload` warning and 401 responses from SauceDemo's Backtrace telemetry endpoints; these did not block the tested flows. Direct access to the protected checkout route logged a 404 response while the browser URL returned to the login page.
